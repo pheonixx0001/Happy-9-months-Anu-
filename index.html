@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World for Anu ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+  --pink:#ff8fbd;
+  --deep:#e85b9a;
+  --light:#fff0f7;
+  --white:#fffafd;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:'Quicksand',sans-serif;
+  color:#984768;
+  background:
+    linear-gradient(135deg,rgba(255,221,239,.78),rgba(255,239,247,.78)),
+    url('background.jpg') center/cover fixed;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 10%,transparent,rgba(255,175,211,.2));
+  z-index:-1;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+  color:#984768;
+}
+
+button:active { transform:scale(.96); }
+
+.petal {
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(600deg); opacity:.2; }
+}
+
+.heart {
+  position:fixed;
+  pointer-events:none;
+  z-index:20;
+  animation:floatUp 2.5s ease-out forwards;
+}
+
+@keyframes floatUp {
+  to { transform:translateY(-150px) scale(1.8); opacity:0; }
+}
+
+header {
+  text-align:center;
+  padding:65px 15px 35px;
+}
+
+.top-label {
+  display:inline-block;
+  background:#ffffffa8;
+  padding:9px 20px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+h1 {
+  font-family:'Pacifico',cursive;
+  color:#e75b9a;
+  font-size:clamp(35px,8vw,65px);
+  font-weight:400;
+  margin:8px 0;
+  text-shadow:2px 4px 15px #ffb9d5;
+}
+
+.subtitle {
+  font-size:14px;
+  letter-spacing:1px;
+  line-height:1.8;
+}
+
+.container {
+  max-width:1000px;
+  padding:15px;
+  margin:auto;
+}
+
+.card {
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(13px);
+  border:1px solid #ffffffc9;
+  border-radius:25px;
+  padding:25px;
+  margin:20px 0;
+  box-shadow:0 12px 35px #e78eb51a;
+  animation:appear .8s ease both;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.section-title {
+  font-family:'Pacifico',cursive;
+  font-weight:400;
+  color:#e75b9a;
+  font-size:25px;
+  margin:0 0 15px;
+}
+
+.hero {
+  text-align:center;
+  padding:35px 20px;
+}
+
+.big-heart {
+  font-size:65px;
+  display:block;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform:scale(1.18); }
+}
+
+.btn {
+  background:linear-gradient(120deg,#ffacd0,#f477ae);
+  color:white;
+  padding:12px 21px;
+  border-radius:30px;
+  font-weight:700;
+  margin:5px;
+  box-shadow:0 5px 15px #f49abd55;
+  transition:.3s;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.btn.soft {
+  background:#fff0f7;
+  color:#d75c92;
+  border:1px solid #ffd1e5;
+  box-shadow:none;
+}
+
+.center { text-align:center; }
+
+.note {
+  background:#fff5fa;
+  padding:20px;
+  border-radius:18px;
+  margin:12px 0;
+  line-height:1.9;
+  border:1px solid #ffe0ed;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.mini-card {
+  text-align:center;
+  background:#fff5fa;
+  border-radius:20px;
+  padding:20px 12px;
+  border:1px solid #ffe0ed;
+  transition:.3s;
+}
+
+.mini-card:hover { transform:translateY(-5px); }
+
+.mini-card .emoji { font-size:35px; }
+
+.result {
+  min-height:45px;
+  padding:12px;
+  line-height:1.8;
+  text-align:center;
+}
+
+#letter {
+  display:none;
+  line-height:2;
+  white-space:pre-line;
+  animation:appear .7s ease;
+}
+
+#hugMessage {
+  display:none;
+  font-size:17px;
+  line-height:2;
+  padding:15px;
+  background:#fff0f7;
+  border-radius:18px;
+  margin-top:15px;
+  animation:appear .5s ease;
+}
+
+.flower {
+  display:inline-block;
+  font-size:34px;
+  cursor:pointer;
+  margin:7px;
+  transition:.3s;
+}
+
+.flower:hover { transform:rotate(20deg) scale(1.2); }
+
+#kitty {
+  font-size:75px;
+  display:block;
+  margin:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#kitty:active { transform:scale(1.2) rotate(-10deg); }
+
+.progress {
+  height:12px;
+  background:#ffe0ed;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+#bar {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#ff9ec6,#e85b9a);
+  transition:1s;
+}
+
+.game-area {
+  background:#fff3f9;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+}
+
+footer {
+  text-align:center;
+  padding:40px 15px;
+  font-size:13px;
+  line-height:2;
+}
+
+.power {
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  z-index:50;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#e96b9f;
+  color:white;
+  font-size:22px;
+  box-shadow:0 5px 20px #e96b9f66;
+}
+
+#offScreen {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#ffedf5;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+}
+
+#offScreen h2 {
+  font-family:'Pacifico';
+  font-weight:400;
+  color:#e75b9a;
+  font-size:32px;
+}
+
+input {
+  padding:12px;
+  border:1px solid #ffc5dc;
+  border-radius:20px;
+  font-family:inherit;
+  outline:none;
+  max-width:100%;
+}
+
+@media(max-width:600px) {
+  header { padding-top:45px; }
+  .card { padding:19px; }
+  .section-title { font-size:23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="offScreen">
+  <h2>Waittt Anuuu ♡</h2>
+  <p>This little world is still here for you.</p>
+  <button class="btn" onclick="turnOn()">Turn it back on 💗</button>
+</div>
+
+<header>
+  <div class="top-label">A LITTLE WORLD MADE WITH LOVE</div>
+  <h1>For My Anuuu ♡</h1>
+  <div class="subtitle">
+    A tiny pink corner of the universe, made just for you 🌷<br>
+    Celebrating our 9 months together 💗
+  </div>
+</header>
+
+<main class="container">
+
+<!-- 1. HERO -->
+<section class="card hero">
+  <span class="big-heart">💗</span>
+  <h2 class="section-title">Happyyy 9 Monthsss, Anuuu!</h2>
+  <p>
+    Nine months of us, nine months of being a little part
+    of each other's world, and a whole lot of love.
+  </p>
+  <p>Even when words become difficult, you still matter.</p>
+  <button class="btn" onclick="showHearts()">Send some love 💌</button>
+</section>
+
+<!-- 2. A LITTLE MESSAGE -->
+<section class="card">
+  <h2 class="section-title">A little thing I want you to know 🌸</h2>
+  <div class="note">
+    Anuuu, I know things have been a little different lately.
+    We've both been going through our own things, and somehow
+    we have become a little distant.
+    <br><br>
+    I know I haven't always been able to message or express
+    myself properly, and maybe neither of us knows exactly
+    what to say sometimes.
+    <br><br>
+    But I don't want you to think that a few quiet days
+    change how important you are to me.
+    <br><br>
+    You don't have to pretend to be okay, and neither do I.
+    We can take things slowly, understand each other and
+    give each other room to breathe.
+    <br><br>
+    I just hope we never forget that we're two people who
+    genuinely mean something to each other. 💗
+  </div>
+</section>
+
+<!-- 3. VIRTUAL HUG -->
+<section class="card center">
+  <h2 class="section-title">A hug, from me to you 🫂</h2>
+  <div style="font-size:65px">🧸💗</div>
+  <p>For the days when words aren't enough.</p>
+  <button class="btn" onclick="virtualHug()">Tap for a virtual hug 🫂</button>
+  <div id="hugMessage">
+    Sending you the warmest virtual hugggg, Anuuu! 🫂💗
+    <br>
+    No explanations needed, no pressure to say anything.
+    Just a little reminder that you are loved.
+  </div>
+</section>
+
+<!-- 4. FLOWER GARDEN -->
+<section class="card center">
+  <h2 class="section-title">Anu's Little Flower Garden 🌷</h2>
+  <p>Tap on the flowers and collect a little happiness.</p>
+  <div id="garden">
+    <span class="flower" onclick="collect(this)">🌷</span>
+    <span class="flower" onclick="collect(this)">🌸</span>
+    <span class="flower" onclick="collect(this)">🌼</span>
+    <span class="flower" onclick="collect(this)">🌺</span>
+    <span class="flower" onclick="collect(this)">🪻</span>
+  </div>
+  <div class="result" id="flowerResult">Flowers collected: 0 🌸</div>
+</section>
+
+<!-- 5. LITTLE NOTES -->
+<section class="card">
+  <h2 class="section-title">Little notes for you 💌</h2>
+  <p>Open any note whenever you need a gentle reminder.</p>
+
+  <div class="grid">
+    <div class="mini-card">
+      <div class="emoji">🌷</div>
+      <h3>On difficult days</h3>
+      <button class="btn soft" onclick="note(0)">Open note</button>
+    </div>
+
+    <div class="mini-card">
+      <div class="emoji">🧸</div>
+      <h3>When you feel low</h3>
+      <button class="btn soft" onclick="note(1)">Open note</button>
+    </div>
+
+    <div class="mini-card">
+      <div class="emoji">💗</div>
+      <h3>When we feel distant</h3>
+      <button class="btn soft" onclick="note(2)">Open note</button>
+    </div>
+
+    <div class="mini-card">
+      <div class="emoji">🌙</div>
+      <h3>Before sleeping</h3>
+      <button class="btn soft" onclick="note(3)">Open note</button>
+    </div>
+
+    <div class="mini-card">
+      <div class="emoji">🎀</div>
+      <h3>A reminder</h3>
+      <button class="btn soft" onclick="note(4)">Open note</button>
+    </div>
+
+    <div class="mini-card">
+      <div class="emoji">💌</div>
+      <h3>Just because</h3>
+      <button class="btn soft" onclick="note(5)">Open note</button>
+    </div>
+  </div>
+  <div class="note result" id="noteResult">
+    Your little note will appear here ♡
+  </div>
+</section>
+
+<!-- 6. KITTYYYY -->
+<section class="card center">
+  <h2 class="section-title">Anu's Tiny Kitty World 🐱</h2>
+  <p>Someone here wants your attention!</p>
+  <span id="kitty" onclick="petKitty()">🐱</span>
+  <div id="kittyText" class="result">Mewww! Give me some loveee!</div>
+  <button class="btn" onclick="feedKitty()">Feed the kitty 🍓</button>
+  <button class="btn soft" onclick="petKitty()">Pet the kitty 🐾</button>
+</section>
+
+<!-- 7. LOVE METER -->
+<section class="card center">
+  <h2 class="section-title">A very scientific love meter 💗</h2>
+  <p>Let's see how much love this little world contains.</p>
+  <div style="font-size:55px" id="loveEmoji">💞</div>
+  <div class="progress"><div id="bar"></div></div>
+  <h2 id="loveNumber">0%</h2>
+  <button class="btn" onclick="loveMeter()">Calculate love ✨</button>
+  <div class="result" id="loveText"></div>
+</section>
+
+<!-- 8. CATCH THE HEART -->
+<section class="card">
+  <h2 class="section-title center">Catch the hearts! 💕</h2>
+  <div class="game-area">
+    <p>Click the button to catch hearts and collect points.</p>
+    <div style="font-size:50px" id="catchHeart">💗</div>
+    <h3>Score: <span id="score">0</span></h3>
+    <button class="btn" onclick="catchOne()">Catch it!</button>
+    <button class="btn soft" onclick="resetGame()">Reset game</button>
+  </div>
+</section>
+
+<!-- 9. RANDOM COMPLIMENT -->
+<section class="card center">
+  <h2 class="section-title">A compliment machine 🎀</h2>
+  <div style="font-size:50px">🎁</div>
+  <p>Let's see what today's little compliment is.</p>
+  <button class="btn" onclick="compliment()">Surprise me!</button>
+  <div class="note result" id="complimentResult">
+    Waiting for a little surprise...
+  </div>
+</section>
+
+<!-- 10. DAILY WISH -->
+<section class="card center">
+  <h2 class="section-title">A wish for my girl 🌙</h2>
+  <p>Press this whenever you need a little positivity.</p>
+  <button class="btn" onclick="wish()">Make a wish ✨</button>
+  <div class="result" id="wishResult"></div>
+</section>
+
+<!-- 11. SECRET LETTER -->
+<section class="card center">
+  <h2 class="section-title">Something from my heart 💌</h2>
+  <p>A little letter I wanted you to have.</p>
+  <button class="btn" onclick="openLetter()">Open your letter ♡</button>
+  <div class="note" id="letter"></div>
+</section>
+
+<!-- 12. PINK SURPRISE -->
+<section class="card center">
+  <h2 class="section-title">A little surprise for Anu 🎀</h2>
+  <p>There is something hiding inside this pink box.</p>
+  <button class="btn" onclick="surprise()">Open the surprise 🎁</button>
+  <div id="surpriseResult" class="result"></div>
+</section>
+
+<!-- 13. OUR NINE MONTHS -->
+<section class="card center">
+  <h2 class="section-title">9 Months of Us 💗</h2>
+  <div style="font-size:55px">🌷💗🌷</div>
+  <h1 style="font-size:42px">9</h1>
+  <h3>Beautiful months together</h3>
+  <p>
+    Not everything has to be perfect to be meaningful.
+    What matters is that we keep treating each other
+    with care, honesty and understanding.
+  </p>
+</section>
+
+<!-- 14. FINAL -->
+<section class="card center">
+  <div style="font-size:60px">💗🫂💗</div>
+  <h2 class="section-title">One last little thing...</h2>
+  <p>
+    Take care of yourself, Anuuu.
+    Be gentle with yourself.
+    You deserve peaceful days, genuine smiles
+    and all the little happiness in the world.
+  </p>
+  <h2 style="font-family:Pacifico;color:#e75b9a;font-weight:400">
+    Happyyy 9 Monthsss, My Anuuu ♡
+  </h2>
+  <p>Made with lots and lots of love. 🌸</p>
+</section>
+
+</main>
+
+<footer>
+  Made especially for Anu ♡<br>
+  A tiny pink universe, just for you 🌷<br>
+  <span>Forever a little corner of love 💗</span>
+</footer>
+
+<button class="power" onclick="power()" title="Power">⏻</button>
+
+<script>
+
+// FLOWER ANIMATION
+const petals = ['🌸','🌷','💗','🌺','✨','🪻'];
+
+setInterval(() => {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petals[Math.floor(Math.random()*petals.length)];
+  p.style.left = Math.random()*100+'vw';
+  p.style.fontSize = (14+Math.random()*18)+'px';
+  p.style.animationDuration = (6+Math.random()*7)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),14000);
+},450);
+
+// FLOATING HEARTS
+function showHearts() {
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      let h=document.createElement('div');
+      h.className='heart';
+      h.textContent=['💗','💕','💖','💞'][Math.floor(Math.random()*4)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.top=(50+Math.random()*40)+'vh';
+      h.style.fontSize=(20+Math.random()*25)+'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),2500);
+    },i*70);
+  }
+}
+
+// VIRTUAL HUG
+function virtualHug(){
+  document.getElementById('hugMessage').style.display='block';
+  showHearts();
+}
+
+// FLOWERS
+let flowers=0;
+function collect(el){
+  flowers++;
+  el.style.transform='scale(1.4) rotate(20deg)';
+  document.getElementById('flowerResult').textContent=
+    'Flowers collected: '+flowers+' 🌸 Keep spreading happiness!';
+  setTimeout(()=>el.style.transform='',300);
+}
+
+// NOTES
+const notes=[
+  "Anuuu, you don't have to have everything figured out. Some days are simply harder than others, and that's okay. Please be gentle with yourself. 🌷",
+
+  "I wish you could see yourself through the kindness you show others. You deserve that same kindness too. You don't have to be okay all the time. 🧸",
+
+  "I know we've been a little distant lately. I don't want either of us to feel pressured to find perfect words. I just want us to understand each other, one little step at a time. 💗",
+
+  "I hope tonight gives you a little peace. Leave tomorrow's worries for tomorrow. Rest well, take care of yourself and remember that you matter. 🌙",
+
+  "A quiet day doesn't erase the love, care or importance someone holds. You are still someone very special to me, Anu. 🎀",
+
+  "No special occasion is needed to remind you that you are appreciated. I'm glad our paths crossed, and I'm wishing you softer, happier days ahead. 💌"
+];
+
+function note(i){
+  document.getElementById('noteResult').textContent=notes[i];
+}
+
+// KITTY
+let kittyCount=0;
+function petKitty(){
+  kittyCount++;
+  document.getElementById('kitty').textContent='😻';
+  document.getElementById('kittyText').textContent=
+    'Meeeeowww! Kitty loves your attention! 🐾';
+  setTimeout(()=>{
+    document.getElementById('kitty').textContent='🐱';
+  },700);
+}
+function feedKitty(){
+  document.getElementById('kitty').textContent='😽';
+  document.getElementById('kittyText').textContent=
+    'Yummyyyy! Kitty enjoyed the strawberry! 🍓';
+}
+
+// LOVE METER
+function loveMeter(){
+  let n=100;
+  document.getElementById('bar').style.width=n+'%';
+  document.getElementById('loveNumber').textContent=n+'%';
+  document.getElementById('loveEmoji').textContent='💗';
+  document.getElementById('loveText').textContent=
+    'Error 404: Too much love to measure! 😭💗';
+}
+
+// CATCH HEART GAME
+let score=0;
+function catchOne(){
+  score++;
+  document.getElementById('score').textContent=score;
+  let h=['💗','💕','💖','💞','❤️'];
+  document.getElementById('catchHeart').textContent=
+    h[Math.floor(Math.random()*h.length)];
+}
+function resetGame(){
+  score=0;
+  document.getElementById('score').textContent=0;
+  document.getElementById('catchHeart').textContent='💗';
+}
+
+// COMPLIMENT MACHINE
+const compliments=[
+  "Your presence makes ordinary days feel a little more special. 🌷",
+  "You deserve all the gentle things this world has to offer. 💗",
+  "There is something beautiful about the way you care. 🎀",
+  "You are more appreciated than you probably realise. 🧸",
+  "I hope you never forget how worthy you are of happiness. 🌸",
+  "Your smile deserves a thousand reasons to stay. 💕",
+  "You don't need to be perfect to be precious. 💌",
+  "You are one of my favourite people, Anuuu. 💗"
+];
+
+function compliment(){
+  document.getElementById('complimentResult').textContent=
+    compliments[Math.floor(Math.random()*compliments.length)];
+}
+
+// WISH GENERATOR
+const wishes=[
+  "May your days become lighter and your heart feel peaceful. 🌷",
+  "May you always find reasons to smile, even in little things. 💗",
+  "May you achieve everything you quietly wish for. ✨",
+  "May life treat you gently and bring you beautiful surprises. 🎀",
+  "May you always feel safe, valued and understood. 🧸",
+  "May tomorrow be a little kinder than today. 🌸"
+];
+
+function wish(){
+  document.getElementById('wishResult').textContent=
+    wishes[Math.floor(Math.random()*wishes.length)];
+}
+
+// LETTER
+function openLetter(){
+  const l=document.getElementById('letter');
+  l.style.display='block';
+  l.textContent=
+`My Anuuu, 💗
+
+Happy 9 months, my girl.
+
+I know things haven't been the easiest between us lately. We haven't been talking the way we used to, and I know we both have things going on that aren't always easy to explain.
+
+I may not have the right words every time. Sometimes I struggle to express what I'm feeling, and sometimes I just don't know how to start a conversation.
+
+But I don't want my silence to make you question your importance in my life.
+
+You don't have to force yourself to be cheerful for me. You don't have to hide your difficult days either. I want you to have the space to feel whatever you're feeling, without worrying about having to explain everything immediately.
+
+I hope we slowly find our way back to talking comfortably, understanding each other and sharing our little everyday things again.
+
+And please remember to take care of yourself. Your happiness, peace and well-being matter.
+
+Nine months might not always have been perfect, but they are still something I hold close to my heart.
+
+I love you, Anuuu. Thank you for being a part of my world.
+
+Happy 9 months, my favourite girl. 🌷💗
+
+With love,
+Your person ♡`;
+}
+
+// SURPRISE
+function surprise(){
+  document.getElementById('surpriseResult').innerHTML=
+    '<div style="font-size:55px">💐💗🧸</div>'+
+    '<h3>A bouquet of virtual flowers!</h3>'+
+    '<p>If I could, I would send you an entire garden. 🌷</p>';
+  showHearts();
+}
+
+// POWER BUTTON
+let isOff=false;
+function power(){
+  isOff=!isOff;
+  document.getElementById('offScreen').style.display=
+    isOff?'flex':'none';
+}
+function turnOn(){
+  isOff=false;
+  document.getElementById('offScreen').style.display='none';
+  showHearts();
+}
+
+</script>
+</body>
+</html>
